@@ -26,6 +26,8 @@ public class TVController : MonoBehaviour
 
     public void Ligar()
     {
+
+        Debug.Log("Ligou");
         if (ligada) return;
         ligada = true;
         StartCoroutine(SequenciaLigar());

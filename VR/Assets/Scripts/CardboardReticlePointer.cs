@@ -131,6 +131,7 @@ public class CardboardReticlePointer : MonoBehaviour
     /// </summary>
     private void Start()
     {
+        Debug.Log("[RETICLE] Start rodou. Camera.main = " + (Camera.main != null ? Camera.main.name : "NULL"));
         Renderer rendererComponent = GetComponent<Renderer>();
         rendererComponent.sortingOrder = ReticleSortingOrder;
 
@@ -147,8 +148,10 @@ public class CardboardReticlePointer : MonoBehaviour
         // Casts ray towards camera's forward direction, to detect if a GameObject is being gazed
         // at.
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, transform.forward, out hit, _RETICLE_MAX_DISTANCE))
+        Transform origem = Camera.main != null ? Camera.main.transform : transform;
+        if (Physics.Raycast(origem.position, origem.forward, out hit, _RETICLE_MAX_DISTANCE))
         {
+            
             // GameObject detected in front of the camera.
             if (_gazedAtObject != hit.transform.gameObject)
             {
@@ -179,6 +182,12 @@ public class CardboardReticlePointer : MonoBehaviour
             _gazedAtObject = null;
             ResetParams();
         }
+
+        if (Time.frameCount % 30 == 0)
+{
+    Debug.Log("[RETICLE] origem=" + origem.name + " pos=" + origem.position +
+              " fwd=" + origem.forward + " acertou=" + (_gazedAtObject != null ? _gazedAtObject.name : "nada"));
+}
 
         // Checks for screen touches.
         if (Google.XR.Cardboard.Api.IsTriggerPressed)
