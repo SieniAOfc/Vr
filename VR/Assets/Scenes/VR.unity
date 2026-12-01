@@ -5487,11 +5487,7 @@ MonoBehaviour:
   somDaChuva: {fileID: 1081942417}
   duracaoFadeChuva: 3
   somCeuCalmo: {fileID: 2096337144}
-  videoSkybox: {fileID: 0}
-  clipeCeuCalmo: {fileID: 0}
-  esferaSkybox: {fileID: 0}
-  materialCeuCalmo: {fileID: 0}
-  esferaTempestade: {fileID: 0}
+  esferaTempestade: {fileID: 1340800136}
   esferaCeuCalmo: {fileID: 404158345}
   objetoFinal: {fileID: 597230860}
   atrasoParaObjetoAparecer: 0.5
@@ -5621,6 +5617,7 @@ Transform:
   - {fileID: 2052976635}
   - {fileID: 440718970}
   - {fileID: 1324055218}
+  - {fileID: 1145348576}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &440718970 stripped
@@ -6454,7 +6451,7 @@ SphereCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 3
-  m_Center: {x: -0.0000000019622604, y: -9.608452e-11, z: -0.049312234}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &923304201
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6471,7 +6468,19 @@ MonoBehaviour:
   tempoEntreCliques: 0.4
   aoClicar:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 963209447}
+        m_TargetAssemblyTypeName: Inventario, Assembly-CSharp
+        m_MethodName: AddItem
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 20ed912852c22f64595882395b2375d8, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Item, Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &963209446 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3200127111870678886, guid: d68fd4b5dfddedc4c809c8fa85110640, type: 3}
@@ -6796,6 +6805,88 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &1145348575
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1145348576}
+  - component: {fileID: 1145348578}
+  - component: {fileID: 1145348577}
+  m_Layer: 0
+  m_Name: Video2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1145348576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145348575}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 19.83855, y: 25.834478, z: -74.03232}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 424291064}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1145348577
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145348575}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4317721a23fe46444ada422de7cf58ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::bombA
+  ceuChuva: {fileID: 8400000, guid: 8b080ee1ffcd9e140a82f5a830a766b0, type: 2}
+--- !u!328 &1145348578
+VideoPlayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145348575}
+  m_Enabled: 1
+  m_VideoClip: {fileID: 32900000, guid: f064ff030a7df2e46bda2207251c67cd, type: 3}
+  m_TargetCameraAlpha: 1
+  m_TargetCamera3DLayout: 0
+  m_TargetCamera: {fileID: 0}
+  m_TargetTexture: {fileID: 8400000, guid: 8b080ee1ffcd9e140a82f5a830a766b0, type: 2}
+  m_TimeReference: 0
+  m_TargetMaterialRenderer: {fileID: 0}
+  m_TargetMaterialProperty: <noninit>
+  m_RenderMode: 2
+  m_AspectRatio: 2
+  m_DataSource: 0
+  m_TimeUpdateMode: 2
+  m_PlaybackSpeed: 1
+  m_AudioOutputMode: 2
+  m_TargetAudioSources:
+  - {fileID: 0}
+  m_DirectAudioVolumes:
+  - 1
+  m_Url: 
+  m_EnabledAudioTracks: 01
+  m_DirectAudioMutes: 00
+  m_ControlledAudioTrackCount: 1
+  m_PlayOnAwake: 1
+  m_SkipOnDrop: 1
+  m_Looping: 1
+  m_WaitForFirstFrame: 1
+  m_FrameReadyEventEnabled: 0
+  m_VideoShaders: []
 --- !u!1001 &1186399427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6818,7 +6909,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3712819013815071137, guid: d68fd4b5dfddedc4c809c8fa85110640, type: 3}
       propertyPath: speed
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 4907436313697264477, guid: d68fd4b5dfddedc4c809c8fa85110640, type: 3}
       propertyPath: m_Layer
@@ -8636,7 +8727,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 7c965a981d05a9840a29e947f1bfb5a2, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.7
   m_Pitch: 1
   Loop: 1
   Mute: 0

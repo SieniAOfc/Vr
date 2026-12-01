@@ -14,6 +14,7 @@ public class SequenciaFinal : MonoBehaviour
     [SerializeField] private float alturaDoCentroDoRaio = 20f; // metade da altura do raio, para ele tocar o chão
     [SerializeField] private Light luzRelampago;              // a mesma luz usada nos relâmpagos
     [SerializeField] private float intensidadeDoFlash = 6f;
+
     [Tooltip("Ligado: toca o efeito inteiro (efeitos prontos com vários Particle Systems). Desligado: emite só 1 partícula")]
     [SerializeField] private bool tocarEfeitoCompleto = true;
     [SerializeField] private float duracaoDoEfeito = 1f;
@@ -28,11 +29,7 @@ public class SequenciaFinal : MonoBehaviour
     [SerializeField] private float duracaoFadeChuva = 3f;
     [SerializeField] private AudioSource somCeuCalmo;         // (Opcional) vento, pássaros, silêncio suave...
 
-    [Header("Skybox (use UMA das opções)")]
-    [SerializeField] private VideoPlayer videoSkybox;
-    [SerializeField] private VideoClip clipeCeuCalmo;         // opção 1: segundo vídeo
-    [SerializeField] private Renderer esferaSkybox;           // opção 2: troca o material da esfera
-    [SerializeField] private Material materialCeuCalmo;
+    [Header("Skybox (use UMA das opções)")]    
     [Tooltip("Opção 3: duas esferas. A da tempestade é desligada e a do céu calmo (que começa desligada) é ligada")]
     [SerializeField] private GameObject esferaTempestade;
     [SerializeField] private GameObject esferaCeuCalmo;
@@ -139,20 +136,5 @@ public class SequenciaFinal : MonoBehaviour
         // opção 3: troca de esfera
         if (esferaTempestade != null) esferaTempestade.SetActive(false);
         if (esferaCeuCalmo != null) esferaCeuCalmo.SetActive(true);
-
-        if (videoSkybox == null) return;
-
-        videoSkybox.Stop();
-
-        if (clipeCeuCalmo != null)
-        {
-            videoSkybox.clip = clipeCeuCalmo; // o VideoPlayer precisa estar com Source = Video Clip
-            videoSkybox.isLooping = true;
-            videoSkybox.Play();
-        }
-        else if (esferaSkybox != null && materialCeuCalmo != null)
-        {
-            esferaSkybox.material = materialCeuCalmo;
-        }
     }
 }
